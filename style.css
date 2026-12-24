@@ -1,0 +1,382 @@
+
+/* 色彩與基本設定 */
+:root {
+    --dark-green: #5D814A;
+    --light-green: #D7E5D0;
+    --gray: #929292;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: var(--dark-green);
+    font-family: "Kawaii", "Ma Shan Zheng", cursive;
+    font-size: 12pt;
+}
+
+h1, p, a, li {
+    font-size: 12pt;
+    font-weight: normal;
+}
+
+a {
+    text-decoration: none;
+}
+
+.website {
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* 導覽列 */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    height: 80px;
+    margin: 0;
+    background: var(--dark-green);
+    display: flex;
+    align-items: center;
+}
+
+.navbar a {
+    height: 100%;
+    min-width: 150px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 12pt;
+    transition: background-color .3s;
+}
+
+.navbar a:hover,
+.navbar .active {
+    background: #30492A;
+}
+
+.nav-item {
+    position: relative;
+    height: 100%;
+}
+
+.nav-item > a {
+    display: flex;
+    height: 100%;
+    min-width: 150px;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.nav-item:hover > a {
+    background: #30492A;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 150px;
+    background: rgba(255,255,255,0.9);
+    z-index: 200;
+    flex-direction: column;
+}
+
+.nav-item:hover .dropdown {
+    display: flex;
+}
+
+.dropdown a {
+    display: flex;
+    width: 100%;
+    height: 55px;
+    min-width: 150px;
+    padding: 15px 25px;
+    align-items: center;
+    justify-content: center;
+    color: #5D814A;
+    background: rgba(255,255,255,0.9);
+}
+
+.dropdown a:hover {
+    background: #D7E5D0;
+}
+
+
+/* 首頁封面 */
+.home-cover {
+    position: relative;
+}
+
+.home-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+}
+
+.enter-button {
+    position: relative;
+    z-index: 2;
+}
+
+.home-cover {
+    position: relative;
+}
+
+.home-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+}
+
+.enter-button {
+    position: relative;
+    z-index: 2;
+}
+
+.cover-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.enter-button {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%);
+    padding: 12px 30px;
+    background: var(--dark-green);
+}
+
+.enter-button a {
+    color: #fff;
+}
+
+
+/* 作品頁 */
+.portfolio-page {
+    width: 100%;
+    min-height: 920px;
+    margin: 0;
+    padding: 25px 35px;
+    background: var(--light-green);
+}
+
+.portfolio-page h1 {
+    margin: 0 0 50px;
+    padding-top: 5px;
+    text-align: center;
+    color: var(--dark-green);
+}
+
+/* 三欄作品排列 */
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 35px;
+    row-gap: 90px;
+    align-items: start;
+}
+
+.work-item {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+
+/* 作品圖片：保留原始比例 */
+.work-item img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    object-fit: contain;
+    transition: opacity .3s;
+}
+
+.work-item img:hover,
+.category-item img:hover {
+    opacity: .8;
+}
+
+.work-item p {
+    margin: 15px 0 0;
+    color: #777;
+    line-height: 1.8;
+}
+
+
+/* 分類頁 */
+.category-page {
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    margin: 0;
+    padding-bottom: 50px;
+    background: var(--light-green);
+}
+
+.category-banner {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    background: var(--gray);
+}
+
+.category-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 100px;
+    padding: 80px 70px;
+    align-items: start;
+}
+
+.category-item {
+    text-align: center;
+}
+
+.category-item img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+    transition: opacity .3s;
+}
+
+.category-item p {
+    margin-top: 15px;
+    color: var(--dark-green);
+}
+
+
+/* 分類標題 */
+.category-title {
+    text-align: center;
+    color: var(--dark-green);
+    font-size: 12pt;
+    font-weight: normal;
+    margin: 35px 0 50px;
+}
+
+
+/* 手機版 */
+@media screen and (max-width: 700px) {
+
+    .navbar {
+        width: 100%;
+        height: 65px;
+    }
+
+    .navbar a {
+        min-width: 0;
+        flex: 1;
+        padding: 5px;
+    }
+
+    .portfolio-page,
+    .category-page,
+    .home-cover {
+        width: 100%;
+    }
+
+    .portfolio-page {
+        padding: 22px 15px;
+    }
+
+    .works-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px 12px;
+        align-items: start;
+    }
+
+    /* 手機版作品圖片也保留原始比例 */
+    .work-item img {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        padding: 30px 15px;
+    }
+
+    .category-item img {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+    }
+
+    .category-banner {
+        height: 220px;
+    }
+}
+/* 作品圖片放大燈箱 */
+.image-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out;
+    padding: 30px;
+}
+
+.image-lightbox.active {
+    display: flex;
+}
+
+.image-lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    cursor: default;
+}
+/* 首頁英文標題 */
+.cover-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    margin: 0;
+    color: #fff;
+    font-family: "Bodoni Moda", serif;
+    font-size: 150pt;
+    font-weight: 400;
+    letter-spacing: 8px;
+    text-align: center;
+    white-space: nowrap;
+}
