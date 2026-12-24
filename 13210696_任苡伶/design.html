@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平面與立體設計</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+<div class="website">
+
+<!-- 導覽列 -->
+<nav class="navbar">
+
+    <a href="index.html">首頁</a>
+
+    <div class="nav-item">
+        <a href="digital.html">數位作品</a>
+        <div class="dropdown">
+            <a href="digital.html">電腦繪圖</a>
+            <a href="digital.html">數位繪畫</a>
+        </div>
+    </div>
+
+    <div class="nav-item">
+        <a href="handmade.html">手繪作品</a>
+        <div class="dropdown">
+            <a href="handmade.html#watercolor">水彩</a>
+            <a href="handmade.html#colored-pencil">色鉛筆</a>
+        </div>
+    </div>
+
+    <div class="nav-item">
+        <a href="design.html">平面與立體設計</a>
+        <div class="dropdown">
+            <a href="#basic-design">基本設計</a>
+            <a href="#business-card">名片設計與印刷</a>
+        </div>
+    </div>
+
+    <div class="nav-item">
+        <a href="fan.html">應援創作</a>
+        <div class="dropdown">
+            <a href="fan.html#illustration">應援插畫</a>
+            <a href="fan.html#physical">實體應援</a>
+        </div>
+    </div>
+
+</nav>
+
+
+<main class="portfolio-page">
+
+<!-- 第一類：基本設計 -->
+<section id="basic-design">
+
+<h1>基本設計</h1>
+
+<div class="works-grid">
+
+    <div class="work-item">
+        <a href="image/design1.jpg">
+            <img src="image/design1.jpg" alt="基本設計作品1">
+        </a>
+        <p>以《哈利波特》為主題，運用四大學院的代表色作為內層，並刻畫具有代表性的元素，組成作品外層。</p>
+    </div>
+
+    <div class="work-item">
+        <a href="image/design2.jpg">
+            <img src="image/design2.jpg" alt="基本設計作品2">
+        </a>
+        <p>運用視覺錯覺的原理，設計並完成錯視效果作品。</p>
+    </div>
+
+    <div class="work-item">
+        <a href="image/design3.jpg">
+            <img src="image/design3.jpg" alt="基本設計作品3">
+        </a>
+        <p>以《哈利波特》中的貓頭鷹為發想，運用紙箱作為主要材料，透過組裝完成立體作品。</p>
+    </div>
+
+</div>
+</section>
+
+
+<!-- 第二類：名片設計與印刷 -->
+<section id="business-card">
+
+<h1>名片設計與印刷</h1>
+
+<div class="works-grid">
+
+    <div class="work-item">
+        <a href="image/design4.jpg">
+            <img src="image/design4.jpg" alt="名片設計作品1">
+        </a>
+        <p>以自己的名字為設計主題，運用線條進行編排，營造簡約且具有質感的視覺效果。</p>
+    </div>
+
+    <div class="work-item">
+        <a href="image/design5.jpg">
+            <img src="image/design5.jpg" alt="名片設計作品2">
+        </a>
+    </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const lightbox = document.createElement("div");
+    lightbox.className = "image-lightbox";
+
+    const enlargedImage = document.createElement("img");
+    lightbox.appendChild(enlargedImage);
+
+    document.body.appendChild(lightbox);
+
+    // 點擊作品圖片放大
+    document.querySelectorAll(".work-item img").forEach(function (img) {
+
+        img.style.cursor = "zoom-in";
+
+        img.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            enlargedImage.src = img.src;
+            enlargedImage.alt = img.alt;
+            lightbox.classList.add("active");
+        });
+
+    });
+
+    // 點擊圖片外面的暗色區域關閉
+    lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+            lightbox.classList.remove("active");
+            enlargedImage.src = "";
+        }
+    });
+
+    // 按 ESC 也可以關閉
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            lightbox.classList.remove("active");
+            enlargedImage.src = "";
+        }
+    });
+
+});
+</script>
+</div>
+</section>
